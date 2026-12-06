@@ -1,0 +1,53 @@
+
+class Solution {
+
+    public int totalNQueens(int n) {
+
+        boolean[] cols = new boolean[n];
+        boolean[] diagonal1 = new boolean[2 * n];
+        boolean[] diagonal2 = new boolean[2 * n];
+
+        return solve(0, n, cols, diagonal1, diagonal2);
+    }
+
+    private int solve(int row, int n,
+                      boolean[] cols,
+                      boolean[] diagonal1,
+                      boolean[] diagonal2) {
+
+        // All queens are placed successfully
+        if (row == n) {
+            return 1;
+        }
+
+        int count = 0;
+
+        // Try every column
+        for (int col = 0; col < n; col++) {
+
+            int d1 = row - col + n;
+            int d2 = row + col;
+
+            // Check whether position is safe
+            if (cols[col] || diagonal1[d1] || diagonal2[d2]) {
+                continue;
+            }
+
+            // Place queen
+            cols[col] = true;
+            diagonal1[d1] = true;
+            diagonal2[d2] = true;
+
+            // Move to next row
+            count += solve(row + 1, n,
+                           cols, diagonal1, diagonal2);
+
+            // Backtracking
+            cols[col] = false;
+            diagonal1[d1] = false;
+            diagonal2[d2] = false;
+        }
+
+        return count;
+    }
+}
